@@ -57,7 +57,7 @@
     </main>
     <script>
     (()=>{
-      const KEEP='demo-code',SIZE=1870906,ROUNDS=600000,root=document.documentElement,[form,field,say,again]=['form','code','say','again'].map(id=>document.getElementById(id))
+      const KEEP='demo-code',SIZE=1871113,ROUNDS=600000,root=document.documentElement,[form,field,say,again]=['form','code','say','again'].map(id=>document.getElementById(id))
       // Хвост ссылки: #пароль открывает сайт, #пароль/clinic сразу кабинет. Пароль в адресе не остаётся.
       const linkOf=()=>/^#(\d{10})(?!\d)(\/clinic)?/.exec(location.hash),after=link=>link[2]?'#clinic':''
       const fill=part=>root.style.setProperty('--fill',part),tell=(text,bad)=>{say.textContent=text;root.toggleAttribute('data-bad',!!bad)}
@@ -78,7 +78,7 @@
       let file,got=0,opening=false
       // Качаем один раз и заранее, пока человек вводит пароль. После обрыва начинаем заново.
       const load=()=>file??=(async()=>{
-        const answer=await fetch('demo.bin?775e7d20d8');if(!answer.ok)throw new Error(answer.status)
+        const answer=await fetch('demo.bin?735cd84c2b');if(!answer.ok)throw new Error(answer.status)
         const all=new Uint8Array(SIZE),reader=answer.body.getReader();got=0
         for(;;){const {done,value}=await reader.read();if(done)break;all.set(value,got);got+=value.length;if(opening)fill(got/SIZE*.94)}
         if(got!==SIZE)throw new Error('обрыв')
